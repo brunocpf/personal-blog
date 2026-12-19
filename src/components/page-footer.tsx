@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { ArrowUp, ArrowUpRight } from "@/components/site-icon";
 
 export async function PageFooter() {
@@ -5,7 +7,10 @@ export async function PageFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-main container">
-        <span>© {new Date().getFullYear()} Bruno Fernandes</span>
+        <span>
+          © {new Date().getFullYear()} Bruno Fernandes ·{" "}
+          <Link href="/company">BF Software Ltda</Link>
+        </span>
         <div className="footer-links">
           <a
             href="https://github.com/brunocpf"
