@@ -3,11 +3,62 @@ import type {
   MDXRemoteOptions,
   MDXComponents,
 } from "next-mdx-remote-client/rsc";
+import { Children, isValidElement } from "react";
 
 import { CodeBlock } from "@/components/code-block";
 import { ExpandableImage } from "@/components/expandable-image";
 
+// Markdown wraps a standalone image in <p>, but ExpandableImage renders a
+// <figure> and <dialog>, which can't live inside a paragraph. Unwrap
+// paragraphs that contain nothing but images.
+function isImageOnlyParagraph(children: React.ReactNode) {
+  const nodes = Children.toArray(children).filter(
+    (child) => !(typeof child === "string" && child.trim() === ""),
+  );
+  return (
+    nodes.length > 0 &&
+    nodes.every(
+      (child) =>
+        isValidElement<{ src?: unknown }>(child) &&
+        typeof child.props.src === "string",
+    )
+  );
+}
+
+// Usable in post markdown: <YouTube id="VIDEO_ID" title="..." caption="..." />
+// youtube-nocookie.com doesn't set cookies until the visitor presses play.
+function YouTube({
+  id,
+  title,
+  caption,
+}: {
+  id: string;
+  title: string;
+  caption?: string;
+}) {
+  return (
+    <figure className="article-video">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
 const components: MDXComponents = {
+  YouTube,
+  p: ({ children, ...props }) =>
+    isImageOnlyParagraph(children) ? (
+      <>{children}</>
+    ) : (
+      <p {...props}>{children}</p>
+    ),
   a: (props) => {
     return (
       <a
