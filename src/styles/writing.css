@@ -361,6 +361,22 @@
 .article-image-frame img {
   margin: 0;
 }
+.article-video {
+  margin-block: 32px;
+}
+.article-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+.article-video figcaption {
+  margin-top: 8px;
+  color: var(--color-quiet);
+  font-size: 0.875em;
+}
 .image-expand {
   position: absolute;
   top: 12px;
