@@ -104,6 +104,15 @@ for (const project of ["..", "../studio"]) {
       await dispatcher.close();
     }
   });
+
+  test(`${project}: oclif plugin matching works with patched minimatch 11`, () => {
+    const oclifRequire = createRequire(require.resolve("@oclif/core"));
+    assert.equal(oclifRequire("minimatch/package.json").version, "11.0.19");
+    const { minimatch } = oclifRequire("minimatch");
+    assert.equal(minimatch("@oclif/plugin-help", "@oclif/plugin-*"), true);
+    assert.equal(minimatch("@sanity/cli", "@oclif/plugin-*"), false);
+    assert.equal(minimatch("sanity-plugin-markdown", "sanity-plugin-*"), true);
+  });
 }
 
 test("indexed source maps reject excessive and nested section offsets", () => {

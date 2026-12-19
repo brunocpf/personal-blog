@@ -4,6 +4,8 @@ import createMDX from "@next/mdx";
 const nextConfig = {
   cacheComponents: true,
   experimental: {
+    // Policy used by `next dev`/`next build` upgrade reminders.
+    agentUpgrade: "security",
     // Opt in only for local production builds used by instant() regression tests.
     exposeTestingApiInProductionBuild: process.env.EXPOSE_TESTING_API === "1",
   },
