@@ -1,5 +1,30 @@
 # Dependency security updates
 
+## Follow-up — 2026-12-19
+
+Before this update, `npm audit` reported **33 findings in the blog (3 critical, 9 high, 21 moderate) and 32 in Studio (2 critical, 8 high, 22 moderate)**. Both projects now audit clean at `--audit-level=low`.
+
+| Dependency | Change | Advisories |
+| --- | --- | --- |
+| `next`, `@next/mdx`, `eslint-config-next`, `@next/playwright` | 16.4.0 → 16.5.3 (target chosen by `next upgrade --agent=security`) | 10 Next.js advisories affecting 16.0.0–16.4.4 |
+| `sanity`, `@sanity/vision` | 6.17.0 → 6.28.2 (pulls `@sanity/cli` 8.42, `vite` 8.4.4, `tar` 8.1, `zod` 4.6.7, `ws` 8.23) | Vite dev-server RCE, node-tar, ws, zod |
+| `react`, `react-dom` | 19.3.0 → 19.3.1 (blog); 19.2.8 → 19.3.1 (Studio, required by Sanity 6.28's editor) | — |
+| `zod` (blog) | 3.25 → 4.6.7 | Memory exhaustion in constrained collections; the app does not import zod directly |
+| `nearest-tailwind-colors` | 1.3.0 → 1.4.0 (zod 4) | via zod |
+| `next-sanity`, `@sanity/client`, `@types/react` | 13.5.2, 7.28.0, 19.3.4 | — |
+| Transitives (`npm update` / `audit fix`) | `cross-spawn`, `dompurify`, `semver`, `typescript-eslint`, `@trivago/prettier-plugin-sort-imports` and others refreshed in range | cross-spawn (critical), dompurify, semver, minimatch |
+
+Override changes:
+
+- `@module-federation/dts-plugin` → `undici`: 7.30.0 → 7.30.5. The old pin fell inside the newly published 7.0.0–7.30.0 range.
+- New `@oclif/core@4` → `minimatch` 11.0.19. `@sanity/cli` still requires `@oclif/core` 4, which depends on minimatch 10 (no patched 10.x release). oclif only calls the named `minimatch()` export, which v11 keeps; a new compatibility test covers it. Remove when `@sanity/cli` moves to `@oclif/core` 5.
+
+Next.js config now sets `experimental.agentUpgrade: "security"`, as the upgrade tool asks.
+
+Majors deliberately left for separate work: `sanity`/`@sanity/vision` 7, `@sanity/client` 8, `typescript` 7, `eslint` 10, `@sanity/eslint-config-studio` 7, `lucide-react` 1, `tailwind-merge` 3, `next-mdx-remote-client` 3, `lint-staged` 17, `@trivago/prettier-plugin-sort-imports` 7, `prettier-plugin-tailwindcss` 0.8, `sanity-plugin-markdown` 10, `@types/node` 26. None is required for an audit fix.
+
+Validation on Node 22.23: both audits clean, both linters, both type checks, 20 unit/compatibility tests, `next build` (68 pages) and the Studio build passed. Production-server smoke checks returned 200 for home, about, contact, pagination, an article and the nearest-tailwind-colors demo, and 404 for a missing route. Playwright e2e was not run: the bumped Playwright needs a browser download that was not done locally. Known nonfatal warning: Sanity's vendor-chunk plugin passes `experimental.nativeMagicString`, which rolldown 1.5 ignores.
+
 ## Follow-up — 2026-10-09
 
 New advisories published since the original update affected four underlying packages. This follow-up resolves three:

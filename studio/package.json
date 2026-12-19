@@ -21,11 +21,11 @@
   "dependencies": {
     "@sanity/block-content-to-markdown": "^1.0.0",
     "@sanity/code-input": "^7.3.9",
-    "@sanity/vision": "^6.17.0",
+    "@sanity/vision": "^6.28.2",
     "easymde": "^2.20.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "sanity": "^6.17.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "^6.28.2",
     "sanity-plugin-markdown": "^9.0.14",
     "styled-components": "^6.4.3"
   },
@@ -48,7 +48,7 @@
   "overrides": {
     "@module-federation/dts-plugin": {
       "adm-zip": "0.6.1",
-      "undici": "7.30.0"
+      "undici": "7.30.5"
     },
     "@vercel/frameworks": {
       "js-yaml": "3.15.2",
@@ -57,6 +57,9 @@
     "typeid-js@1.2.0": {
       "uuid": "11.1.1"
     },
-    "argparse@1.0.10": "2.0.1"
+    "argparse@1.0.10": "2.0.1",
+    "@oclif/core@4": {
+      "minimatch": "11.0.19"
+    }
   }
 }
