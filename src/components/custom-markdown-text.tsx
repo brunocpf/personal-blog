@@ -25,7 +25,34 @@ function isImageOnlyParagraph(children: React.ReactNode) {
   );
 }
 
+// Usable in post markdown: <YouTube id="VIDEO_ID" title="..." caption="..." />
+// youtube-nocookie.com doesn't set cookies until the visitor presses play.
+function YouTube({
+  id,
+  title,
+  caption,
+}: {
+  id: string;
+  title: string;
+  caption?: string;
+}) {
+  return (
+    <figure className="article-video">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
 const components: MDXComponents = {
+  YouTube,
   p: ({ children, ...props }) =>
     isImageOnlyParagraph(children) ? (
       <>{children}</>

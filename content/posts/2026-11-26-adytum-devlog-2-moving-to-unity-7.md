@@ -10,7 +10,7 @@ summary: Adytum left Godot for the Unity 7 alpha on CoreCLR. How I rebuilt the c
 
 In the [last devlog](/blog/adytum-devlog-1-building-the-battle-in-godot) Adytum was a Godot 4 project with a working battle system and a boss fight. A month ago I started rebuilding it in **Unity**, on the **Unity 7 alpha**, and this week the Unity project replaced the Godot one in the repository.
 
-Before Godot, my game experiments were in Unity, and I always saw the Godot version as the prototype that would settle the design. Unity 7's alphas run scripts on **CoreCLR**, and I wanted to see if they were usable for a real project. Since all of Adytum's rules already lived in an engine-free C# library, moving them wasn't the hard part.
+When I posted the Pazuzu fight in August, I mentioned I was evaluating Unity for full production; the Godot version was the prototype that would settle the design. Unity 7's alphas run scripts on **CoreCLR**, and I wanted to see if they were usable for a real project. Since all of Adytum's rules already lived in an engine-free C# library, moving them wasn't the hard part.
 
 ![Walking the Undercroft test floor and breaking into a battle](/blog/adytum-devlog-2-moving-to-unity-7/battle-break-in.gif)
 

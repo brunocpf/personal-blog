@@ -1,9 +1,9 @@
 ---
 title: Adytum Devlog #1: Building the Battle in Godot
 slug: adytum-devlog-1-building-the-battle-in-godot
-publishedAt: 2026-07-30T18:00:00Z
+publishedAt: 2026-08-01T18:00:00Z
 categories: [devlog, gamedev, godot]
-summary: Six weeks into Adytum, a first-person dungeon crawler inspired by early Shin Megami Tensei: a plain C# battle core, a weakness-driven turn system, and a first boss fight.
+summary: Six weeks into Adytum, a first-person dungeon crawler inspired by early Shin Megami Tensei: a plain C# battle core, a weakness-driven turn system, and a first boss fight you can watch.
 ---
 
 # Adytum Devlog #1: Building the Battle in Godot
@@ -11,6 +11,8 @@ summary: Six weeks into Adytum, a first-person dungeon crawler inspired by early
 I've mentioned a couple of times that I'm working on a JRPG. It now has a name, **Adytum**, and enough of a battle system to show it off a bit, so I'm going to start writing devlogs about it.
 
 Adytum is a first-person dungeon crawler with turn-based battles, very much in the vein of the early Shin Megami Tensei games. You lead a party of demons through dungeon floors, and every enemy is a potential recruit. At the moment the plan is a roguelike structure, with runs that end in death and progress that carries over between them.
+
+It's also a spiritual successor to ideas I've been playing around with for over 15 years, going back to SMT-style experiments in RPG Maker. The difference this time is that I actually plan to ship it. That's still far off, but most of the concepts, story included, are already written down.
 
 I started the project on June 16 in **Godot 4 with C#**. This post covers the first six weeks, which went almost entirely into combat. The repository is private for now, so the snippets below are excerpts.
 
@@ -131,7 +133,11 @@ From the top: the command menu (Guard, Items, Party, Skills, Skip, Talk), magica
 
 ## A first boss: Pazuzu
 
-To test all of this together I put together a midgame demo fight against Pazuzu. The encounter is just data: a blueprint, an AI script (the combatant AI system landed on July 25), and an override that gives the boss two turn segments per enemy turn.
+To test all of this together I put together a midgame demo fight against Pazuzu, and recorded the whole thing:
+
+<YouTube id="1oLaKvoiqm8" title="Adytum Prototype - Pazuzu Battle" caption="The full Pazuzu fight in the Godot prototype. Everything you see and hear is a placeholder, art and music included. Art: Mazeran." />
+
+It's a battle system showcase more than anything: the art, music and UI will all change. The encounter is just data: a blueprint, an AI script (the combatant AI system landed on July 25), and an override that gives the boss two turn segments per enemy turn.
 
 **GodotClient/Content/Dungeon/Encounters/pazuzu_sighting.tres**
 
@@ -151,5 +157,7 @@ Overrides = SubResource("BossOverrides")
 Building the fight exposed how much was still missing on the presentation side, so the last few days went into effects: healing shaders (a glow core, a glow tube and a billboard flare), a batch of magic and spell sound effects, a battle camera director that focuses on whoever is acting, and status animations for poisoned, shocked, sick and sleeping.
 
 ## What's next
+
+This prototype is in Godot, but I'm evaluating Unity for full production. The engine-free core should make that a smaller move than it sounds.
 
 The dungeon side exists as a prototype with a player controller and encounters, but it's far behind the battle. That's the next focus, along with recruiting demons through Talk, which already has a button and no logic behind it yet.

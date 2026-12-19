@@ -9,7 +9,7 @@ Status: `draft` = in content/posts, `idea` = not started.
 | ---------- | ------------------------------------------------------- | ------ |
 | 2026-01-14 | Mnemos: A Local-First AI-Powered App                    | live   |
 | 2026-06-17 | modifiable-property goes dual-engine (Unity + Godot)    | draft  |
-| 2026-07-30 | Adytum devlog #1: the battle system in Godot            | draft  |
+| 2026-08-01 | Adytum devlog #1: the battle system in Godot (+ video)  | draft  |
 | 2026-10-12 | unity-ai-workflow: an architecture kit for coding agents | draft  |
 | 2026-10-21 | A local-first workout tracker PWA                       | draft  |
 | 2026-10-23 | SpriteKiln: local 2D game art in ComfyUI                | draft  |

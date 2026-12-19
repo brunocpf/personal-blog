@@ -31,6 +31,9 @@ series, Reactive Modifiable Properties). New posts should read like those.
 - Images/GIFs: `![Alt text](/blog/<slug>/file.gif)` on their own line, a
   caption-like sentence before or after. Every post should have at least one
   visual when one exists.
+- Videos: `<YouTube id="VIDEO_ID" title="Video title" caption="Optional caption" />`
+  on its own line (privacy-friendly youtube-nocookie embed). Prefer an existing
+  video from Bruno's channel over a recapture when one exists for that date.
 - Lengths: tutorials 1,500–3,000 words; project posts 800–1,800; devlogs
   600–1,200.
 
