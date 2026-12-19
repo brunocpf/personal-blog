@@ -54,6 +54,8 @@ function parseFrontMatter(source, file) {
     if (i < 0) throw new Error(`${file}: bad front matter line "${line}"`);
     const name = line.slice(0, i).trim();
     let value = line.slice(i + 1).trim();
+    // YAML-style quoted strings: "..." or '...'
+    if (/^(["']).*\1$/.test(value)) value = value.slice(1, -1);
     if (value.startsWith("[") && value.endsWith("]")) {
       value = value
         .slice(1, -1)
