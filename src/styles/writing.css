@@ -361,6 +361,17 @@
 .article-image-frame img {
   margin: 0;
 }
+.article-table {
+  margin-block: 32px;
+  overflow-x: auto;
+}
+.article-table table {
+  margin-block: 0;
+}
+.article-table :is(th, td) {
+  min-width: 6rem;
+  overflow-wrap: normal;
+}
 .article-video {
   margin-block: 32px;
 }
