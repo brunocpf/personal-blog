@@ -43,6 +43,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-syntax-highlighter": "^16.1.0",
+    "remark-gfm": "^4.0.1",
     "sanity": "^6.28.2",
     "styled-components": "^6.4.3",
     "tailwind-merge": "^2.5.2",
@@ -89,7 +90,7 @@
     },
     "source-map-js": "1.2.2",
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "7.1.6"
+      "postcss-selector-parser": "7.1.8"
     },
     "argparse@1.0.10": "2.0.1",
     "@oclif/core@4": {

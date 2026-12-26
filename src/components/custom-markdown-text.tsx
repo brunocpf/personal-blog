@@ -4,6 +4,7 @@ import type {
   MDXComponents,
 } from "next-mdx-remote-client/rsc";
 import { Children, isValidElement } from "react";
+import remarkGfm from "remark-gfm";
 
 import { CodeBlock } from "@/components/code-block";
 import { ExpandableImage } from "@/components/expandable-image";
@@ -71,6 +72,12 @@ const components: MDXComponents = {
       </a>
     );
   },
+  // Wide tables scroll inside their own box instead of widening the page.
+  table: (props) => (
+    <div className="article-table" tabIndex={0} role="group" aria-label="Table">
+      <table {...props} />
+    </div>
+  ),
   pre: ({ children }) => <div className="not-prose">{children}</div>,
   blockquote: (props) => {
     return (
@@ -96,7 +103,10 @@ const components: MDXComponents = {
 };
 
 export async function CustomMarkdownText({ value }: { value: string }) {
-  const options: MDXRemoteOptions = {};
+  // GitHub-style tables. A single ~ stays text ("~4 GB"), not strikethrough.
+  const options: MDXRemoteOptions = {
+    mdxOptions: { remarkPlugins: [[remarkGfm, { singleTilde: false }]] },
+  };
 
   return <MDXRemote source={value} options={options} components={components} />;
 }

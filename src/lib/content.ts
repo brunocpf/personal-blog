@@ -54,6 +54,14 @@ export async function getPostSlugs() {
   );
 }
 
+export async function getSitemapPosts() {
+  "use cache";
+  contentCache();
+  return client.fetch<{ slug: string; updatedAt: string }[]>(
+    groq`*[_type == "post" && defined(slug.current)] | order(publishedAt desc) { "slug": slug.current, "updatedAt": _updatedAt }`,
+  );
+}
+
 export async function getContent(slug: string) {
   "use cache";
   contentCache();
